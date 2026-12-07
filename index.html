@@ -68,9 +68,10 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Username atau Email</label>
           <div class="relative">
             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-            <input type="text" id="login-username" required placeholder="pemilik@warungku.id"
+            <input type="text" id="login-username" required placeholder="Widhy123 atau kasir_andi"
               class="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600 focus:ring-2 focus:ring-sage-100" />
           </div>
+          <p class="text-[11px] text-slate-400 mt-1">Gunakan kata <code class="bg-slate-100 px-1 rounded">kasir</code> untuk masuk sebagai Kasir, atau nama lain untuk Pemilik.</p>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
@@ -81,7 +82,7 @@
           </div>
         </div>
         <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-100">
-          Username atau password salah. Silakan gunakan akun demo di bawah.
+          Username atau password tidak boleh kosong.
         </div>
         <button type="submit"
           class="w-full py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-semibold rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
@@ -90,15 +91,15 @@
       </form>
 
       <div class="mt-6 pt-5 border-t border-slate-100">
-        <p class="text-xs font-semibold text-slate-500 text-center mb-3">Akses Cepat Akun Demo (Untuk Presentasi)</p>
+        <p class="text-xs font-semibold text-slate-500 text-center mb-3">Akses Cepat Akun Demo (Bandingkan Hak Akses)</p>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="quickLogin('Pemilik Warung')"
             class="py-2 px-3 bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
             <i data-lucide="shield-check" class="w-4 h-4 text-sage-700"></i> Demo Pemilik
           </button>
           <button type="button" onclick="quickLogin('Kasir Warung')"
-            class="py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="calculator" class="w-4 h-4 text-slate-600"></i> Demo Kasir
+            class="py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="calculator" class="w-4 h-4 text-amber-700"></i> Demo Kasir
           </button>
         </div>
       </div>
@@ -122,35 +123,56 @@
         </div>
       </div>
 
-      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" id="sidebar-nav">
-        <button data-page="dashboard" onclick="navigate('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+      <!-- INDIKATOR HAK AKSES ROLE -->
+      <div class="px-4 pt-4 pb-1">
+        <div id="role-access-banner" class="px-3 py-2 rounded-xl bg-sage-50 border border-sage-200 flex items-center justify-between text-[11px]">
+          <span id="role-banner-label" class="font-semibold text-sage-800 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage-700"></i>
+            <span>Akses Penuh Pemilik</span>
+          </span>
+          <span id="role-banner-badge" class="px-1.5 py-0.5 rounded bg-sage-700 text-white text-[9px] font-bold uppercase">OWNER</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-3 space-y-1 overflow-y-auto" id="sidebar-nav">
+        <button data-page="dashboard" onclick="navigate('dashboard')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</span>
         </button>
-        <button data-page="pos" onclick="navigate('pos')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="shopping-cart" class="w-4 h-4"></i> Transaksi (POS)
+        <button data-page="pos" onclick="navigate('pos')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Transaksi (POS)</span>
         </button>
-        <button data-page="products" onclick="navigate('products')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="package" class="w-4 h-4"></i> Data Produk
+        <button data-page="products" onclick="navigate('products')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="package" class="w-4 h-4"></i> Data Produk</span>
+          <span class="kasir-view-tag hidden text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Lihat</span>
         </button>
-        <button data-page="inventory" onclick="navigate('inventory')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="boxes" class="w-4 h-4"></i> Persediaan Barang
+        <button data-page="inventory" onclick="navigate('inventory')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="boxes" class="w-4 h-4"></i> Persediaan Barang</span>
+          <span class="kasir-view-tag hidden text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Lihat</span>
         </button>
-        <button data-page="bi" onclick="navigate('bi')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analisis Penjualan (BI)
+        <button data-page="bi" onclick="navigate('bi')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analisis Penjualan (BI)</span>
+          <i data-lucide="lock" class="owner-only-lock hidden w-3.5 h-3.5 text-amber-600"></i>
         </button>
-        <button data-page="reports" onclick="navigate('reports')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Laporan
+        <button data-page="reports" onclick="navigate('reports')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Laporan</span>
+          <span class="kasir-view-tag hidden text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Harian</span>
         </button>
-        <button data-page="finance" onclick="navigate('finance')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="wallet" class="w-4 h-4"></i> Keuangan
+        <button data-page="finance" onclick="navigate('finance')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="wallet" class="w-4 h-4"></i> Keuangan</span>
+          <i data-lucide="lock" class="owner-only-lock hidden w-3.5 h-3.5 text-amber-600"></i>
         </button>
-        <button data-page="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
-          <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
+        <button data-page="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="settings" class="w-4 h-4"></i> Pengaturan</span>
+          <i data-lucide="lock" class="owner-only-lock hidden w-3.5 h-3.5 text-amber-600"></i>
         </button>
       </nav>
 
-      <div class="p-3 border-t border-slate-100">
-        <button onclick="logout()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition">
+      <div class="p-3 border-t border-slate-100 space-y-1.5">
+        <button onclick="switchRoleQuick()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          <span id="switch-role-btn-text">Simulasi Login Kasir</span>
+        </button>
+        <button onclick="logout()" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition">
           <i data-lucide="log-out" class="w-4 h-4"></i> Logout
         </button>
       </div>
@@ -189,11 +211,11 @@
           <!-- PROFIL PENGGUNA -->
           <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
             <div class="w-9 h-9 rounded-full bg-sage-100 text-sage-800 font-bold text-xs flex items-center justify-center" id="user-avatar">
-              PW
+              WA
             </div>
             <div class="hidden sm:block text-left">
-              <p id="user-display-name" class="text-xs font-bold text-slate-800 leading-tight">Pemilik Warung</p>
-              <p id="user-display-role" class="text-[11px] text-sage-600 font-medium">Administrator</p>
+              <p id="user-display-name" class="text-xs font-bold text-slate-800 leading-tight">Widhy Apriliansyah</p>
+              <p id="user-display-role" class="text-[11px] text-sage-700 font-semibold">Pemilik Warung</p>
             </div>
           </div>
         </div>
@@ -245,7 +267,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORM PRODUK -->
+  <!-- MODAL FORM PRODUK (KHUSUS PEMILIK) -->
   <div id="product-modal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 card-shadow">
       <div class="flex items-center justify-between mb-4">
@@ -278,7 +300,7 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Beli (Rp)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Beli / Modal (Rp)</label>
             <input type="number" id="prod-cost" required min="100" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-sage-600" />
           </div>
           <div>
@@ -314,7 +336,7 @@
     // ==========================================
     // 1. INISIALISASI DATABASE LOKAL (TERINTEGRASI)
     // ==========================================
-    const STORAGE_KEY = 'warungku_integrated_db_v1';
+    const STORAGE_KEY = 'warungku_integrated_db_v3';
 
     function formatRupiah(angka) {
       return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
@@ -329,6 +351,10 @@
       const d = new Date();
       d.setDate(d.getDate() - daysAgo);
       return d.toISOString().split('T')[0];
+    }
+
+    function stripHonorifics(str) {
+      return (str || '').replace(/(bapak|ibu|pak|bu)\s*/gi, '').trim();
     }
 
     const INITIAL_PRODUCTS = [
@@ -353,7 +379,7 @@
       const today = getTodayISO();
       const transactions = [
         {
-          id: 'TRX-1001', date: getPastDateISO(6), time: '09:15', cashier: 'Pemilik Warung',
+          id: 'TRX-1001', date: getPastDateISO(6), time: '09:15', cashier: 'Widhy Apriliansyah',
           items: [
             { productId: 'P07', name: 'Beras 5 kg', qty: 2, price: 75000, cost: 68000 },
             { productId: 'P06', name: 'Minyak Goreng 1 L', qty: 2, price: 17000, cost: 15000 }
@@ -361,7 +387,7 @@
           total: 184000, paid: 200000, change: 16000
         },
         {
-          id: 'TRX-1002', date: getPastDateISO(5), time: '14:20', cashier: 'Kasir Warung',
+          id: 'TRX-1002', date: getPastDateISO(5), time: '14:20', cashier: 'Siti Aminah (Kasir)',
           items: [
             { productId: 'P01', name: 'Indomie Goreng', qty: 10, price: 3500, cost: 2700 },
             { productId: 'P02', name: 'Aqua 600 ml', qty: 6, price: 4000, cost: 2800 },
@@ -370,7 +396,7 @@
           total: 117000, paid: 120000, change: 3000
         },
         {
-          id: 'TRX-1003', date: getPastDateISO(4), time: '10:45', cashier: 'Pemilik Warung',
+          id: 'TRX-1003', date: getPastDateISO(4), time: '10:45', cashier: 'Widhy Apriliansyah',
           items: [
             { productId: 'P15', name: 'Gas LPG 3 kg', qty: 3, price: 22000, cost: 18500 },
             { productId: 'P05', name: 'Gula Pasir 1 kg', qty: 3, price: 17500, cost: 15500 }
@@ -378,7 +404,7 @@
           total: 118500, paid: 120000, change: 1500
         },
         {
-          id: 'TRX-1004', date: getPastDateISO(3), time: '16:10', cashier: 'Kasir Warung',
+          id: 'TRX-1004', date: getPastDateISO(3), time: '16:10', cashier: 'Siti Aminah (Kasir)',
           items: [
             { productId: 'P03', name: 'Teh Pucuk Harum', qty: 8, price: 4000, cost: 3000 },
             { productId: 'P04', name: 'Kopi Good Day', qty: 12, price: 2500, cost: 1800 },
@@ -387,7 +413,7 @@
           total: 93500, paid: 100000, change: 6500
         },
         {
-          id: 'TRX-1005', date: getPastDateISO(2), time: '11:30', cashier: 'Pemilik Warung',
+          id: 'TRX-1005', date: getPastDateISO(2), time: '11:30', cashier: 'Widhy Apriliansyah',
           items: [
             { productId: 'P01', name: 'Indomie Goreng', qty: 12, price: 3500, cost: 2700 },
             { productId: 'P11', name: 'Deterjen Bubuk 800g', qty: 2, price: 19500, cost: 16500 },
@@ -396,7 +422,7 @@
           total: 114000, paid: 150000, change: 36000
         },
         {
-          id: 'TRX-1006', date: getPastDateISO(1), time: '17:05', cashier: 'Kasir Warung',
+          id: 'TRX-1006', date: getPastDateISO(1), time: '17:05', cashier: 'Siti Aminah (Kasir)',
           items: [
             { productId: 'P07', name: 'Beras 5 kg', qty: 1, price: 75000, cost: 68000 },
             { productId: 'P08', name: 'Telur Ayam 1 kg', qty: 2, price: 29000, cost: 26000 },
@@ -405,7 +431,7 @@
           total: 158000, paid: 160000, change: 2000
         },
         {
-          id: 'TRX-1007', date: today, time: '08:40', cashier: 'Pemilik Warung',
+          id: 'TRX-1007', date: today, time: '08:40', cashier: 'Widhy Apriliansyah',
           items: [
             { productId: 'P01', name: 'Indomie Goreng', qty: 5, price: 3500, cost: 2700 },
             { productId: 'P02', name: 'Aqua 600 ml', qty: 4, price: 4000, cost: 2800 },
@@ -414,7 +440,7 @@
           total: 60500, paid: 100000, change: 39500
         },
         {
-          id: 'TRX-1008', date: today, time: '10:15', cashier: 'Kasir Warung',
+          id: 'TRX-1008', date: today, time: '10:15', cashier: 'Siti Aminah (Kasir)',
           items: [
             { productId: 'P06', name: 'Minyak Goreng 1 L', qty: 2, price: 17000, cost: 15000 },
             { productId: 'P05', name: 'Gula Pasir 1 kg', qty: 2, price: 17500, cost: 15500 },
@@ -440,9 +466,10 @@
       return {
         settings: {
           storeName: 'WarungKu',
-          ownerName: 'Bapak Budi Santoso',
+          ownerName: 'Widhy Apriliansyah',
           address: 'Jl. Merdeka No. 12, Sukabakti, Tangerang',
-          phone: '0812-8899-4455'
+          phone: '0812-8899-4455',
+          maxKasirDiscountPct: 10
         },
         products: INITIAL_PRODUCTS,
         transactions,
@@ -455,6 +482,13 @@
     if (!db) {
       db = buildSeedData();
       saveDB();
+    } else {
+      db.settings.ownerName = stripHonorifics(db.settings.ownerName) || 'Widhy Apriliansyah';
+      if (db.settings.maxKasirDiscountPct === undefined) db.settings.maxKasirDiscountPct = 10;
+      db.transactions.forEach(t => {
+        t.cashier = stripHonorifics(t.cashier);
+      });
+      saveDB();
     }
 
     function saveDB() {
@@ -463,9 +497,11 @@
     }
 
     function resetDemoData() {
+      if (!isOwner()) return;
       if (confirm('Kembalikan seluruh data simulasi ke kondisi awal?')) {
         db = buildSeedData();
         cart = [];
+        posDiscountPct = 0;
         saveDB();
         renderCurrentPage();
         showToast('Data simulasi berhasil direset ke awal');
@@ -473,11 +509,21 @@
     }
 
     // ==========================================
-    // 2. STATE & AUTENTIKASI
+    // 2. ROLE-BASED ACCESS CONTROL (PEMILIK VS KASIR)
     // ==========================================
     let currentUser = JSON.parse(sessionStorage.getItem('warungku_user')) || null;
+    if (currentUser && currentUser.name) {
+      currentUser.name = stripHonorifics(currentUser.name);
+      sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+    }
+
+    function isOwner() {
+      return currentUser && currentUser.role === 'Pemilik Warung';
+    }
+
     let currentPage = 'dashboard';
     let cart = [];
+    let posDiscountPct = 0;
     let posSearch = '';
     let posCategory = 'Semua';
     let prodSearch = '';
@@ -497,25 +543,88 @@
       }, 2800);
     }
 
+    function formatDynamicUser(rawInput) {
+      const lower = rawInput.toLowerCase();
+      const isKasir = lower.includes('kasir');
+
+      if (lower.includes('widhy')) {
+        return {
+          name: isKasir ? 'Widhy Apriliansyah (Kasir)' : 'Widhy Apriliansyah',
+          role: isKasir ? 'Kasir Warung' : 'Pemilik Warung',
+          isWidhy: true
+        };
+      }
+
+      const basePart = rawInput.split('@')[0];
+      const cleaned = basePart
+        .replace(/[0-9]+/g, ' ')
+        .replace(/[._-]+/g, ' ')
+        .replace(/(bapak|ibu|pak|bu)/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (isKasir) {
+        const withoutKasir = cleaned.replace(/kasir/gi, '').trim();
+        if (!withoutKasir) {
+          return { name: 'Siti Aminah (Kasir)', role: 'Kasir Warung', isWidhy: false };
+        }
+        const formattedKasir = withoutKasir
+          .split(' ')
+          .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+          .join(' ');
+        return { name: `${formattedKasir} (Kasir)`, role: 'Kasir Warung', isWidhy: false };
+      }
+
+      if (!cleaned) {
+        return { name: stripHonorifics(db.settings.ownerName) || 'Widhy Apriliansyah', role: 'Pemilik Warung', isWidhy: false };
+      }
+
+      const spacedCamel = cleaned.replace(/([a-z])([A-Z])/g, '$1 $2');
+      const formattedName = spacedCamel
+        .split(' ')
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ');
+
+      return { name: formattedName, role: 'Pemilik Warung', isWidhy: false };
+    }
+
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const user = document.getElementById('login-username').value.trim();
       const pass = document.getElementById('login-password').value.trim();
       if (user && pass) {
-        const roleName = user.toLowerCase().includes('kasir') ? 'Kasir Warung' : 'Pemilik Warung';
-        quickLogin(roleName);
+        const parsed = formatDynamicUser(user);
+        if (parsed.isWidhy || parsed.role === 'Pemilik Warung') {
+          db.settings.ownerName = parsed.name;
+          saveDB();
+        }
+        currentUser = { name: parsed.name, role: parsed.role };
+        sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+        posDiscountPct = 0;
+        initApp();
       } else {
         document.getElementById('login-error').classList.remove('hidden');
       }
     });
 
     function quickLogin(roleName) {
+      if (roleName === 'Pemilik Warung') {
+        db.settings.ownerName = 'Widhy Apriliansyah';
+        saveDB();
+      }
       currentUser = {
-        name: roleName === 'Pemilik Warung' ? db.settings.ownerName : 'Siti Aminah (Kasir)',
+        name: roleName === 'Pemilik Warung' ? 'Widhy Apriliansyah' : 'Siti Aminah (Kasir)',
         role: roleName
       };
       sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+      posDiscountPct = 0;
       initApp();
+    }
+
+    function switchRoleQuick() {
+      const nextRole = isOwner() ? 'Kasir Warung' : 'Pemilik Warung';
+      quickLogin(nextRole);
+      showToast(`Beralih ke akun ${nextRole}`);
     }
 
     function logout() {
@@ -525,20 +634,59 @@
       document.getElementById('login-page').classList.remove('hidden');
     }
 
+    function applyRoleUI() {
+      const owner = isOwner();
+      const banner = document.getElementById('role-access-banner');
+      const bannerLabel = document.getElementById('role-banner-label');
+      const bannerBadge = document.getElementById('role-banner-badge');
+      const roleText = document.getElementById('user-display-role');
+      const switchBtnText = document.getElementById('switch-role-btn-text');
+
+      if (owner) {
+        banner.className = 'px-3 py-2 rounded-xl bg-sage-50 border border-sage-200 flex items-center justify-between text-[11px]';
+        bannerLabel.className = 'font-semibold text-sage-800 flex items-center gap-1.5';
+        bannerLabel.innerHTML = '<i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage-700"></i><span>Akses Penuh Pemilik</span>';
+        bannerBadge.className = 'px-1.5 py-0.5 rounded bg-sage-700 text-white text-[9px] font-bold uppercase';
+        bannerBadge.textContent = 'OWNER';
+        roleText.className = 'text-[11px] text-sage-700 font-semibold';
+        switchBtnText.textContent = 'Simulasi Login Kasir';
+        document.querySelectorAll('.owner-only-lock').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.kasir-view-tag').forEach(el => el.classList.add('hidden'));
+      } else {
+        banner.className = 'px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-[11px]';
+        bannerLabel.className = 'font-semibold text-amber-800 flex items-center gap-1.5';
+        bannerLabel.innerHTML = '<i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-700"></i><span>Mode Operasional Kasir</span>';
+        bannerBadge.className = 'px-1.5 py-0.5 rounded bg-amber-600 text-white text-[9px] font-bold uppercase';
+        bannerBadge.textContent = 'KASIR';
+        roleText.className = 'text-[11px] text-amber-700 font-semibold';
+        switchBtnText.textContent = 'Simulasi Login Pemilik';
+        document.querySelectorAll('.owner-only-lock').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.kasir-view-tag').forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
     function initApp() {
       if (!currentUser) return;
       document.getElementById('login-page').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       document.getElementById('user-display-name').textContent = currentUser.name;
       document.getElementById('user-display-role').textContent = currentUser.role;
-      document.getElementById('user-avatar').textContent = currentUser.name.substring(0, 2).toUpperCase();
+
+      const initials = currentUser.name
+        .split(' ')
+        .slice(0, 2)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase();
+      document.getElementById('user-avatar').textContent = initials || 'WK';
       document.getElementById('sidebar-store-name').textContent = db.settings.storeName;
 
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('current-date-display').textContent = new Date().toLocaleDateString('id-ID', options);
 
+      applyRoleUI();
       updateNotifications();
-      navigate('dashboard');
+      navigate(isOwner() ? 'dashboard' : 'pos');
     }
 
     function toggleSidebar() {
@@ -569,7 +717,9 @@
                 ${item.stock === 0 ? 'Stok HABIS!' : `Sisa stok: ${item.stock} (Min: ${item.minStock})`}
               </p>
             </div>
-            <button onclick="navigate('inventory'); toggleNotifDropdown();" class="text-[11px] font-semibold text-sage-700 hover:underline">Restok</button>
+            <button onclick="navigate('inventory'); toggleNotifDropdown();" class="text-[11px] font-semibold text-sage-700 hover:underline">
+              ${isOwner() ? 'Restok' : 'Cek Stok'}
+            </button>
           </div>
         `).join('');
       } else {
@@ -617,9 +767,46 @@
       chartInstances = {};
     }
 
+    function renderRestrictedAccess(container, featureName) {
+      container.innerHTML = `
+        <div class="max-w-lg mx-auto my-8 bg-white p-8 rounded-2xl card-shadow border border-amber-200 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="shield-alert" class="w-8 h-8"></i>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold uppercase tracking-wide mb-2">
+            Hak Akses Terbatas (Role-Based Access Control)
+          </span>
+          <h3 class="text-lg font-bold text-slate-800">Fitur "${featureName}" Khusus Pemilik Warung</h3>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            Anda saat ini masuk sebagai <strong>${currentUser.name} (${currentUser.role})</strong>. Demi keamanan bisnis, data profitabilitas, arus kas, dan pengaturan sistem hanya dapat dibuka oleh akun <strong>Pemilik Warung</strong>.
+          </p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-2.5 justify-center">
+            <button onclick="navigate('pos')" class="px-4 py-2.5 bg-sage-700 hover:bg-sage-800 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i> Kembali ke Kasir (POS)
+            </button>
+            <button onclick="switchRoleQuick()" class="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Masuk sebagai Pemilik
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCurrentPage() {
       destroyCharts();
       const container = document.getElementById('main-content');
+      const ownerOnlyPages = {
+        bi: 'Analisis Penjualan (Business Intelligence)',
+        finance: 'Pencatatan Keuangan & Saldo Kas',
+        settings: 'Pengaturan Warung & Reset Data'
+      };
+
+      if (!isOwner() && ownerOnlyPages[currentPage]) {
+        renderRestrictedAccess(container, ownerOnlyPages[currentPage]);
+        lucide.createIcons();
+        return;
+      }
+
       switch (currentPage) {
         case 'dashboard': renderDashboard(container); break;
         case 'pos': renderPOS(container); break;
@@ -634,9 +821,10 @@
     }
 
     // ==========================================
-    // 3. MODUL A: DASHBOARD (TERINTEGRASI REAL-TIME)
+    // 3. MODUL A: DASHBOARD (DIBEDAKAN BERDASARKAN ROLE)
     // ==========================================
     function renderDashboard(container) {
+      const owner = isOwner();
       const today = getTodayISO();
       const weekStart = getPastDateISO(7);
       const monthStart = today.substring(0, 7);
@@ -646,12 +834,12 @@
       const monthTrx = db.transactions.filter(t => t.date.startsWith(monthStart));
 
       const todaySales = todayTrx.reduce((sum, t) => sum + t.total, 0);
+      const todayProfit = todayTrx.reduce((sum, t) => sum + t.items.reduce((s, i) => s + ((i.price - (i.cost || 0)) * i.qty), 0), 0);
       const weekSales = weekTrx.reduce((sum, t) => sum + t.total, 0);
       const monthSales = monthTrx.reduce((sum, t) => sum + t.total, 0);
 
       const lowStockProducts = db.products.filter(p => p.stock <= p.minStock);
 
-      // Agregasi penjualan per produk dari seluruh transaksi
       const productSalesMap = {};
       db.products.forEach(p => {
         productSalesMap[p.id] = { id: p.id, name: p.name, category: p.category, qty: 0, revenue: 0, stock: p.stock };
@@ -671,7 +859,28 @@
       const recentTrx = [...db.transactions].reverse().slice(0, 5);
 
       container.innerHTML = `
-        <!-- 4 KARTU UTAMA -->
+        <!-- BANNER PEMBEDA PERAN DI ATAS DASHBOARD -->
+        <div class="mb-6 p-4 rounded-2xl ${owner ? 'bg-sage-900 text-white' : 'bg-amber-50 border border-amber-200 text-amber-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl ${owner ? 'bg-white/15 text-sage-200' : 'bg-amber-200/70 text-amber-800'} flex items-center justify-center shrink-0">
+              <i data-lucide="${owner ? 'shield-check' : 'user-check'}" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider ${owner ? 'text-sage-300' : 'text-amber-700'}">
+                ${owner ? 'Mode Pemilik Warung (Full Control & Profit Analytics)' : 'Mode Kasir Operasional (Fokus Transaksi POS)'}
+              </p>
+              <p class="text-xs ${owner ? 'text-slate-200' : 'text-amber-800'} mt-0.5">
+                ${owner
+                  ? 'Anda dapat melihat Laba Bersih, HPP Modal, Analisis BI, Manajemen Produk, Stok Masuk, Keuangan, dan Void Transaksi.'
+                  : 'Anda dapat melayani transaksi POS & diskon maksimal ' + db.settings.maxKasirDiscountPct + '%. Data Laba, Modal HPP, Keuangan, BI & Pengaturan dikunci.'}
+              </p>
+            </div>
+          </div>
+          <button onclick="switchRoleQuick()" class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 ${owner ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-amber-600 hover:bg-amber-700 text-white'} transition">
+            ${owner ? 'Coba Mode Kasir →' : 'Buka Mode Pemilik →'}
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
             <div class="flex items-center justify-between mb-3">
@@ -684,26 +893,39 @@
             <p class="text-xs text-sage-600 mt-1 font-medium">Update otomatis dari POS</p>
           </div>
 
+          ${owner ? `
+            <div class="bg-white p-5 rounded-2xl card-shadow border border-emerald-200 bg-gradient-to-br from-white to-emerald-50/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-emerald-800">Laba Kotor Hari Ini (Owner)</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p class="text-2xl font-bold text-emerald-700">${formatRupiah(todayProfit)}</p>
+              <p class="text-xs text-emerald-600 mt-1 font-medium">Selisih Harga Jual - Harga Modal</p>
+            </div>
+          ` : `
+            <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500">Transaksi Shift Anda</span>
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p class="text-2xl font-bold text-slate-800">${todayTrx.filter(t => t.cashier === currentUser.name).length} Trx</p>
+              <p class="text-xs text-slate-400 mt-1">Laba & HPP disembunyikan untuk kasir</p>
+            </div>
+          `}
+
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-semibold text-slate-500">Jumlah Transaksi Hari Ini</span>
-              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
                 <i data-lucide="receipt" class="w-5 h-5"></i>
               </div>
             </div>
             <p class="text-2xl font-bold text-slate-800">${todayTrx.length} Transaksi</p>
             <p class="text-xs text-slate-400 mt-1">Tercatat pada ${today}</p>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-semibold text-slate-500">Jumlah Jenis Produk</span>
-              <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
-                <i data-lucide="package" class="w-5 h-5"></i>
-              </div>
-            </div>
-            <p class="text-2xl font-bold text-slate-800">${db.products.length} Produk</p>
-            <p class="text-xs text-slate-400 mt-1">Aktif di katalog warung</p>
           </div>
 
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
@@ -714,11 +936,10 @@
               </div>
             </div>
             <p class="text-2xl font-bold ${lowStockProducts.length > 0 ? 'text-amber-600' : 'text-slate-800'}">${lowStockProducts.length} Item</p>
-            <p class="text-xs text-slate-400 mt-1">Perlu segera restok</p>
+            <p class="text-xs text-slate-400 mt-1">${owner ? 'Segera lakukan restok' : 'Laporkan ke Pemilik'}</p>
           </div>
         </div>
 
-        <!-- GRAFIK TREN & RINGKASAN PERIODE -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           <div class="lg:col-span-2 bg-white p-6 rounded-2xl card-shadow border border-slate-100">
             <div class="flex items-center justify-between mb-4">
@@ -726,9 +947,14 @@
                 <h3 class="text-sm font-bold text-slate-800">Grafik Tren Penjualan (7 Hari Terakhir)</h3>
                 <p class="text-xs text-slate-400">Otomatis diperbarui setiap transaksi POS berhasil</p>
               </div>
-              <button onclick="navigate('bi')" class="text-xs font-semibold text-sage-700 hover:underline flex items-center gap-1">
-                Detail BI <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+              ${owner
+                ? `<button onclick="navigate('bi')" class="text-xs font-semibold text-sage-700 hover:underline flex items-center gap-1">
+                    Detail BI <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                   </button>`
+                : `<span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Analisis BI Khusus Pemilik
+                   </span>`
+              }
             </div>
             <div class="h-64">
               <canvas id="dashboardTrendChart"></canvas>
@@ -738,7 +964,7 @@
           <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between">
             <div>
               <h3 class="text-sm font-bold text-slate-800 mb-1">Ringkasan Penjualan Periode</h3>
-              <p class="text-xs text-slate-400 mb-4">Akumulasi omzet berdasarkan periode</p>
+              <p class="text-xs text-slate-400 mb-4">${owner ? 'Akumulasi omzet seluruh periode' : 'Rekap harian & mingguan operasional'}</p>
               <div class="space-y-3">
                 <div class="p-3.5 rounded-xl bg-sage-50/70 border border-sage-100">
                   <div class="flex justify-between items-center">
@@ -754,13 +980,20 @@
                   </div>
                   <p class="text-lg font-bold text-slate-800 mt-1">${formatRupiah(weekSales)}</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="flex justify-between items-center">
-                    <span class="text-xs font-medium text-slate-600">Bulan Ini</span>
-                    <span class="text-[11px] font-semibold text-slate-600 bg-white px-2 py-0.5 rounded-md">${monthTrx.length} Trx</span>
+                ${owner ? `
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="flex justify-between items-center">
+                      <span class="text-xs font-medium text-slate-600">Omzet Bulan Ini (Owner)</span>
+                      <span class="text-[11px] font-semibold text-slate-600 bg-white px-2 py-0.5 rounded-md">${monthTrx.length} Trx</span>
+                    </div>
+                    <p class="text-lg font-bold text-slate-800 mt-1">${formatRupiah(monthSales)}</p>
                   </div>
-                  <p class="text-lg font-bold text-slate-800 mt-1">${formatRupiah(monthSales)}</p>
-                </div>
+                ` : `
+                  <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 flex items-center gap-2.5 text-xs text-amber-800">
+                    <i data-lucide="lock" class="w-4 h-4 shrink-0 text-amber-600"></i>
+                    <span>Omzet bulanan & arus kas hanya dapat dilihat oleh Pemilik.</span>
+                  </div>
+                `}
               </div>
             </div>
             <button onclick="navigate('pos')" class="mt-4 w-full py-2.5 bg-sage-700 hover:bg-sage-800 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
@@ -769,9 +1002,7 @@
           </div>
         </div>
 
-        <!-- 3 KOLOM ANALISIS CEPAT -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          <!-- 5 PRODUK TERLARIS -->
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
             <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
               <i data-lucide="trending-up" class="w-4 h-4 text-sage-600"></i> 5 Produk Terlaris
@@ -792,7 +1023,6 @@
             </div>
           </div>
 
-          <!-- PRODUK PENJUALAN TERENDAH -->
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
             <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
               <i data-lucide="trending-down" class="w-4 h-4 text-slate-500"></i> Penjualan Terendah
@@ -810,13 +1040,14 @@
             </div>
           </div>
 
-          <!-- STOK HAMPIR HABIS -->
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-amber-500"></i> Stok Hampir Habis
               </h3>
-              <button onclick="navigate('inventory')" class="text-[11px] font-semibold text-sage-700 hover:underline">Kelola</button>
+              <button onclick="navigate('inventory')" class="text-[11px] font-semibold text-sage-700 hover:underline">
+                ${owner ? 'Restok' : 'Lihat'}
+              </button>
             </div>
             <div class="space-y-2.5">
               ${lowStockProducts.length === 0
@@ -837,7 +1068,6 @@
           </div>
         </div>
 
-        <!-- RIWAYAT TRANSAKSI TERBARU -->
         <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-bold text-slate-800">Riwayat Transaksi Terbaru</h3>
@@ -870,7 +1100,6 @@
         </div>
       `;
 
-      // Render Chart 7 Hari Terakhir
       const labels = [];
       const dataPoints = [];
       for (let i = 6; i >= 0; i--) {
@@ -919,9 +1148,13 @@
     }
 
     // ==========================================
-    // 4. MODUL B: POINT OF SALE (POS)
+    // 4. MODUL B: POINT OF SALE (DENGAN BATAS DISKON BERDASARKAN ROLE)
     // ==========================================
     function renderPOS(container) {
+      const owner = isOwner();
+      const maxDisc = owner ? 100 : (db.settings.maxKasirDiscountPct || 10);
+      if (posDiscountPct > maxDisc) posDiscountPct = maxDisc;
+
       const categories = ['Semua', ...new Set(db.products.map(p => p.category))];
       const filteredProducts = db.products.filter(p => {
         const matchCat = posCategory === 'Semua' || p.category === posCategory;
@@ -929,11 +1162,12 @@
         return matchCat && matchSearch;
       });
 
-      const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const subTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discountAmount = Math.round(subTotal * (posDiscountPct / 100));
+      const grandTotal = Math.max(0, subTotal - discountAmount);
 
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- KATALOG PRODUK (KIRI) -->
           <div class="lg:col-span-2 space-y-4">
             <div class="bg-white p-4 rounded-2xl card-shadow border border-slate-100 flex flex-col sm:flex-row gap-3">
               <div class="relative flex-1">
@@ -957,16 +1191,15 @@
             </div>
           </div>
 
-          <!-- KERANJANG & PEMBAYARAN (KANAN) -->
           <div class="bg-white rounded-2xl card-shadow border border-slate-100 p-5 flex flex-col h-fit sticky top-20">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                 <i data-lucide="shopping-bag" class="w-4 h-4 text-sage-700"></i> Keranjang Belanja
               </h3>
-              ${cart.length > 0 ? `<button onclick="cart = []; renderCurrentPage();" class="text-[11px] text-red-500 hover:underline font-medium">Kosongkan</button>` : ''}
+              ${cart.length > 0 ? `<button onclick="cart = []; posDiscountPct = 0; renderCurrentPage();" class="text-[11px] text-red-500 hover:underline font-medium">Kosongkan</button>` : ''}
             </div>
 
-            <div class="py-3 max-h-72 overflow-y-auto space-y-2.5 divide-y divide-slate-100">
+            <div class="py-3 max-h-64 overflow-y-auto space-y-2.5 divide-y divide-slate-100">
               ${cart.length === 0
                 ? `<div class="py-10 text-center text-slate-400">
                     <i data-lucide="shopping-cart" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
@@ -992,9 +1225,24 @@
             </div>
 
             <div class="pt-4 border-t border-slate-100 space-y-3">
+              <!-- KONTROL DISKON BERDASARKAN OTORITAS ROLE -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <label class="font-semibold text-slate-600">Diskon Penjualan (%)</label>
+                  <span class="text-[10px] font-semibold ${owner ? 'text-sage-700' : 'text-amber-700'}">
+                    ${owner ? 'Bebas (Otoritas Pemilik)' : `Maks. ${maxDisc}% (Otoritas Kasir)`}
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="number" min="0" max="${maxDisc}" value="${posDiscountPct}" onchange="applyPOSDiscount(this.value)"
+                    class="w-24 px-3 py-1.5 text-xs font-bold border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-sage-600" />
+                  <span class="text-xs text-slate-500">Potongan: <strong>-${formatRupiah(discountAmount)}</strong></span>
+                </div>
+              </div>
+
               <div class="flex justify-between items-center">
                 <span class="text-xs font-semibold text-slate-500">Total Pembayaran</span>
-                <span class="text-xl font-bold text-sage-800" id="pos-total-display">${formatRupiah(cartTotal)}</span>
+                <span class="text-xl font-bold text-sage-800" id="pos-total-display">${formatRupiah(grandTotal)}</span>
               </div>
 
               <div>
@@ -1002,7 +1250,7 @@
                 <input type="number" id="pos-cash-input" oninput="calculatePOSChange()" placeholder="Masukkan nominal uang..."
                   class="w-full px-3.5 py-2.5 text-sm font-semibold border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600" />
                 <div class="flex gap-1.5 mt-2">
-                  <button type="button" onclick="setQuickCash(${cartTotal})" class="px-2.5 py-1 bg-sage-50 hover:bg-sage-100 text-sage-800 rounded-lg text-[11px] font-semibold">Uang Pas</button>
+                  <button type="button" onclick="setQuickCash(${grandTotal})" class="px-2.5 py-1 bg-sage-50 hover:bg-sage-100 text-sage-800 rounded-lg text-[11px] font-semibold">Uang Pas</button>
                   <button type="button" onclick="setQuickCash(50000)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-semibold">Rp 50.000</button>
                   <button type="button" onclick="setQuickCash(100000)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-semibold">Rp 100.000</button>
                 </div>
@@ -1021,6 +1269,18 @@
           </div>
         </div>
       `;
+    }
+
+    function applyPOSDiscount(val) {
+      const maxDisc = isOwner() ? 100 : (db.settings.maxKasirDiscountPct || 10);
+      let num = Number(val || 0);
+      if (num < 0) num = 0;
+      if (num > maxDisc) {
+        showToast(`Kasir maksimal memberikan diskon ${maxDisc}%. Login Pemilik untuk diskon lebih besar.`);
+        num = maxDisc;
+      }
+      posDiscountPct = num;
+      renderCurrentPage();
     }
 
     function renderPOSCardsHTML(list) {
@@ -1102,6 +1362,12 @@
       renderCurrentPage();
     }
 
+    function getPOSGrandTotal() {
+      const subTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discountAmount = Math.round(subTotal * (posDiscountPct / 100));
+      return Math.max(0, subTotal - discountAmount);
+    }
+
     function setQuickCash(amount) {
       const input = document.getElementById('pos-cash-input');
       if (input) {
@@ -1111,7 +1377,7 @@
     }
 
     function calculatePOSChange() {
-      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const total = getPOSGrandTotal();
       const paid = Number(document.getElementById('pos-cash-input').value || 0);
       const changeEl = document.getElementById('pos-change-display');
       if (paid >= total && total > 0) {
@@ -1128,7 +1394,7 @@
         showToast('Keranjang belanja masih kosong!');
         return;
       }
-      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const total = getPOSGrandTotal();
       const paid = Number(document.getElementById('pos-cash-input').value || 0);
 
       if (paid < total) {
@@ -1142,20 +1408,19 @@
       const trxId = 'TRX-' + (1001 + db.transactions.length);
       const change = paid - total;
 
-      // 1. Simpan Transaksi ke Database
       const newTrx = {
         id: trxId,
         date: dateStr,
         time: timeStr,
         cashier: currentUser.name,
         items: cart.map(c => ({ ...c })),
+        discountPct: posDiscountPct,
         total,
         paid,
         change
       };
       db.transactions.push(newTrx);
 
-      // 2. Kurangi Stok Otomatis & Catat Log Persediaan
       cart.forEach(item => {
         const prod = db.products.find(p => p.id === item.productId);
         if (prod) {
@@ -1172,7 +1437,6 @@
         }
       });
 
-      // 3. Integrasi ke Keuangan Otomatis
       db.finance.unshift({
         id: 'FIN-' + Date.now(),
         date: dateStr,
@@ -1184,6 +1448,7 @@
 
       saveDB();
       cart = [];
+      posDiscountPct = 0;
       renderCurrentPage();
       showToast(`Transaksi ${trxId} berhasil & stok diperbarui!`);
       openReceiptModal(newTrx);
@@ -1198,7 +1463,7 @@
           <span>${i.name} (${i.qty} x ${formatRupiah(i.price)})</span>
           <span>${formatRupiah(i.qty * i.price)}</span>
         </div>
-      `).join('');
+      `).join('') + (trx.discountPct > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Diskon (${trx.discountPct}%)</span><span>Diterapkan</span></div>` : '');
       document.getElementById('receipt-total').textContent = formatRupiah(trx.total);
       document.getElementById('receipt-paid').textContent = formatRupiah(trx.paid);
       document.getElementById('receipt-change').textContent = formatRupiah(trx.change);
@@ -1210,9 +1475,10 @@
     }
 
     // ==========================================
-    // 5. MODUL C: DATA PRODUK
+    // 5. MODUL C: DATA PRODUK (CRUD & HARGA MODAL KHUSUS PEMILIK)
     // ==========================================
     function renderProducts(container) {
+      const owner = isOwner();
       const categories = ['Semua', ...new Set(db.products.map(p => p.category))];
       const filtered = db.products.filter(p => {
         const matchCat = prodCategory === 'Semua' || p.category === prodCategory;
@@ -1225,11 +1491,20 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div>
               <h3 class="text-base font-bold text-slate-800">Daftar Master Produk Warung</h3>
-              <p class="text-xs text-slate-400">Setiap produk yang ditambahkan langsung terhubung ke kasir POS</p>
+              <p class="text-xs text-slate-400">
+                ${owner
+                  ? 'Kelola katalog produk, harga modal (HPP), margin keuntungan, dan harga jual'
+                  : 'Mode Baca Saja (Kasir) — Harga modal & perubahan katalog produk dikunci untuk Pemilik'}
+              </p>
             </div>
-            <button onclick="openProductModal()" class="px-4 py-2.5 bg-sage-700 hover:bg-sage-800 text-white rounded-xl text-xs font-semibold flex items-center gap-2 self-start sm:self-auto">
-              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
-            </button>
+            ${owner
+              ? `<button onclick="openProductModal()" class="px-4 py-2.5 bg-sage-700 hover:bg-sage-800 text-white rounded-xl text-xs font-semibold flex items-center gap-2 self-start sm:self-auto">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
+                 </button>`
+              : `<span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold flex items-center gap-1.5 self-start">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i> Tambah / Edit / Hapus Produk Khusus Pemilik
+                 </span>`
+            }
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3 mb-4">
@@ -1252,11 +1527,12 @@
                   <th class="py-3 px-3">Kode</th>
                   <th class="py-3 px-3">Nama Produk</th>
                   <th class="py-3 px-3">Kategori</th>
-                  <th class="py-3 px-3 text-right">Harga Beli</th>
+                  ${owner ? '<th class="py-3 px-3 text-right">Harga Beli (Modal)</th>' : ''}
                   <th class="py-3 px-3 text-right">Harga Jual</th>
+                  ${owner ? '<th class="py-3 px-3 text-right">Margin</th>' : ''}
                   <th class="py-3 px-3 text-center">Stok</th>
                   <th class="py-3 px-3 text-center">Status</th>
-                  <th class="py-3 px-3 text-center">Aksi</th>
+                  ${owner ? '<th class="py-3 px-3 text-center">Aksi</th>' : ''}
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -1266,25 +1542,29 @@
                     : (p.stock <= p.minStock
                       ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Menipis</span>'
                       : '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Aman</span>');
+                  const margin = p.price - p.cost;
                   return `
                     <tr class="hover:bg-slate-50/80">
                       <td class="py-3 px-3 font-mono font-semibold text-slate-600">${p.code}</td>
                       <td class="py-3 px-3 font-semibold text-slate-800">${p.name}</td>
                       <td class="py-3 px-3 text-slate-500">${p.category}</td>
-                      <td class="py-3 px-3 text-right text-slate-500">${formatRupiah(p.cost)}</td>
+                      ${owner ? `<td class="py-3 px-3 text-right text-slate-500">${formatRupiah(p.cost)}</td>` : ''}
                       <td class="py-3 px-3 text-right font-bold text-sage-800">${formatRupiah(p.price)}</td>
+                      ${owner ? `<td class="py-3 px-3 text-right font-semibold text-emerald-700">+${formatRupiah(margin)}</td>` : ''}
                       <td class="py-3 px-3 text-center font-bold">${p.stock}</td>
                       <td class="py-3 px-3 text-center">${statusBadge}</td>
-                      <td class="py-3 px-3 text-center">
-                        <div class="flex items-center justify-center gap-1.5">
-                          <button onclick="openProductModal('${p.id}')" class="p-1.5 text-slate-600 hover:bg-sage-100 hover:text-sage-800 rounded-lg" title="Edit">
-                            <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
-                          </button>
-                          <button onclick="deleteProduct('${p.id}')" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                          </button>
-                        </div>
-                      </td>
+                      ${owner ? `
+                        <td class="py-3 px-3 text-center">
+                          <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openProductModal('${p.id}')" class="p-1.5 text-slate-600 hover:bg-sage-100 hover:text-sage-800 rounded-lg" title="Edit">
+                              <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deleteProduct('${p.id}')" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
+                              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                          </div>
+                        </td>
+                      ` : ''}
                     </tr>
                   `;
                 }).join('')}
@@ -1296,6 +1576,10 @@
     }
 
     function openProductModal(editId = null) {
+      if (!isOwner()) {
+        showToast('Akses ditolak: Hanya Pemilik Warung yang dapat mengubah produk.');
+        return;
+      }
       const modal = document.getElementById('product-modal');
       const title = document.getElementById('product-modal-title');
       if (editId) {
@@ -1324,6 +1608,7 @@
 
     document.getElementById('product-form').addEventListener('submit', function(e) {
       e.preventDefault();
+      if (!isOwner()) return;
       const editId = document.getElementById('prod-edit-id').value;
       const payload = {
         code: document.getElementById('prod-code').value.trim(),
@@ -1343,10 +1628,7 @@
           showToast('Data produk berhasil diperbarui');
         }
       } else {
-        db.products.push({
-          id: 'P' + Date.now(),
-          ...payload
-        });
+        db.products.push({ id: 'P' + Date.now(), ...payload });
         showToast('Produk baru berhasil ditambahkan ke POS');
       }
       saveDB();
@@ -1355,6 +1637,7 @@
     });
 
     function deleteProduct(id) {
+      if (!isOwner()) return;
       if (confirm('Hapus produk ini dari katalog warung?')) {
         db.products = db.products.filter(p => p.id !== id);
         saveDB();
@@ -1364,16 +1647,16 @@
     }
 
     // ==========================================
-    // 6. MODUL D: PERSEDIAAN BARANG
+    // 6. MODUL D: PERSEDIAAN BARANG (INPUT STOK KHUSUS PEMILIK)
     // ==========================================
     function renderInventory(container) {
+      const owner = isOwner();
       const totalTypes = db.products.length;
       const totalUnits = db.products.reduce((s, p) => s + p.stock, 0);
       const lowStock = db.products.filter(p => p.stock > 0 && p.stock <= p.minStock).length;
       const outStock = db.products.filter(p => p.stock === 0).length;
 
       container.innerHTML = `
-        <!-- 4 KARTU RINGKASAN STOK -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div class="bg-white p-4 rounded-2xl card-shadow border border-slate-100">
             <p class="text-xs text-slate-500 font-medium">Total Jenis Produk</p>
@@ -1394,7 +1677,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- TABEL PERSEDIAAN -->
           <div class="lg:col-span-2 bg-white p-6 rounded-2xl card-shadow border border-slate-100">
             <h3 class="text-sm font-bold text-slate-800 mb-4">Status Persediaan Produk</h3>
             <div class="overflow-x-auto">
@@ -1428,39 +1710,49 @@
             </div>
           </div>
 
-          <!-- FORM INPUT STOK MASUK / PENYESUAIAN & RIWAYAT -->
           <div class="space-y-6">
-            <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
-              <h3 class="text-sm font-bold text-slate-800 mb-3">Input Stok Masuk / Penyesuaian</h3>
-              <form onsubmit="handleStockUpdate(event)" class="space-y-3 text-xs">
-                <div>
-                  <label class="block font-semibold text-slate-600 mb-1">Pilih Produk</label>
-                  <select id="inv-product-id" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600">
-                    ${db.products.map(p => `<option value="${p.id}">${p.name} (Sisa: ${p.stock})</option>`).join('')}
-                  </select>
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label class="block font-semibold text-slate-600 mb-1">Jenis Aktivitas</label>
-                    <select id="inv-type" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600">
-                      <option value="Masuk">Stok Masuk (+)</option>
-                      <option value="Penyesuaian">Penyesuaian (-)</option>
-                    </select>
+            ${owner
+              ? `<div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                  <h3 class="text-sm font-bold text-slate-800 mb-3">Input Stok Masuk / Penyesuaian</h3>
+                  <form onsubmit="handleStockUpdate(event)" class="space-y-3 text-xs">
+                    <div>
+                      <label class="block font-semibold text-slate-600 mb-1">Pilih Produk</label>
+                      <select id="inv-product-id" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600">
+                        ${db.products.map(p => `<option value="${p.id}">${p.name} (Sisa: ${p.stock})</option>`).join('')}
+                      </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label class="block font-semibold text-slate-600 mb-1">Jenis Aktivitas</label>
+                        <select id="inv-type" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600">
+                          <option value="Masuk">Stok Masuk (+)</option>
+                          <option value="Penyesuaian">Penyesuaian (-)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-semibold text-slate-600 mb-1">Jumlah Unit</label>
+                        <input type="number" id="inv-qty" required min="1" value="10" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block font-semibold text-slate-600 mb-1">Keterangan</label>
+                      <input type="text" id="inv-note" placeholder="Contoh: Kulakan agen grosir" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600" />
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-semibold rounded-xl transition">
+                      Perbarui Persediaan
+                    </button>
+                  </form>
+                </div>`
+              : `<div class="bg-amber-50/90 p-5 rounded-2xl border border-amber-200 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-amber-900 mb-1.5">
+                    <i data-lucide="lock" class="w-4 h-4 text-amber-700"></i>
+                    <span>Input & Penyesuaian Stok Dikunci</span>
                   </div>
-                  <div>
-                    <label class="block font-semibold text-slate-600 mb-1">Jumlah Unit</label>
-                    <input type="number" id="inv-qty" required min="1" value="10" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block font-semibold text-slate-600 mb-1">Keterangan</label>
-                  <input type="text" id="inv-note" placeholder="Contoh: Kulakan agen grosir" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600" />
-                </div>
-                <button type="submit" class="w-full py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-semibold rounded-xl transition">
-                  Perbarui Persediaan
-                </button>
-              </form>
-            </div>
+                  <p class="text-amber-800 leading-relaxed">
+                    Untuk mencegah selisih stok fisik, penambahan stok kulakan maupun penyesuaian stok manual hanya dapat dilakukan oleh <strong>Pemilik Warung</strong>. Stok berkurang otomatis saat transaksi di POS.
+                  </p>
+                </div>`
+            }
 
             <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
               <h3 class="text-sm font-bold text-slate-800 mb-3">Riwayat Perubahan Stok</h3>
@@ -1485,6 +1777,7 @@
 
     function handleStockUpdate(e) {
       e.preventDefault();
+      if (!isOwner()) return;
       const prodId = document.getElementById('inv-product-id').value;
       const type = document.getElementById('inv-type').value;
       const qty = Number(document.getElementById('inv-qty').value);
@@ -1512,7 +1805,7 @@
     }
 
     // ==========================================
-    // 7. MODUL E: BUSINESS INTELLIGENCE (BI)
+    // 7. MODUL E: BUSINESS INTELLIGENCE (KHUSUS PEMILIK)
     // ==========================================
     function renderBI(container) {
       const today = getTodayISO();
@@ -1540,7 +1833,6 @@
       const totalUnitsSold = filteredTrx.reduce((s, t) => s + t.items.reduce((is, i) => is + i.qty, 0), 0);
       const avgBasket = totalTrxCount > 0 ? Math.round(totalRevenue / totalTrxCount) : 0;
 
-      // Agregasi produk & kategori pada periode terpilih
       const prodPerf = {};
       const catPerf = {};
       db.products.forEach(p => {
@@ -1562,18 +1854,15 @@
       const topProducts = rankedProducts.slice(0, 5);
       const bottomProducts = [...rankedProducts].reverse().slice(0, 5);
 
-      // Insight Berbasis Data Aktual
       const bestProd = rankedProducts[0];
       const worstProd = rankedProducts[rankedProducts.length - 1];
       const criticalStock = db.products.filter(p => p.stock <= p.minStock);
 
-      // Perbandingan periode (3 hari terakhir vs 3 hari sebelumnya)
       const recent3Sales = db.transactions.filter(t => t.date >= getPastDateISO(2)).reduce((s, t) => s + t.total, 0);
       const prev3Sales = db.transactions.filter(t => t.date >= getPastDateISO(5) && t.date <= getPastDateISO(3)).reduce((s, t) => s + t.total, 0);
       const growthPct = prev3Sales > 0 ? (((recent3Sales - prev3Sales) / prev3Sales) * 100).toFixed(1) : 100;
 
       container.innerHTML = `
-        <!-- FILTER PERIODE BI -->
         <div class="bg-white p-4 rounded-2xl card-shadow border border-slate-100 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold text-slate-700 mr-1">Filter Periode BI:</span>
@@ -1591,7 +1880,6 @@
           ` : `<span class="text-xs text-sage-700 font-semibold bg-sage-50 px-3 py-1.5 rounded-xl">Menampilkan: ${periodLabel}</span>`}
         </div>
 
-        <!-- 4 KPI UTAMA BI -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
           <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
             <p class="text-xs text-slate-500 font-medium">Total Penjualan Periode</p>
@@ -1611,11 +1899,10 @@
           </div>
         </div>
 
-        <!-- INSIGHT PENJUALAN BERBASIS DATA AKTUAL -->
         <div class="bg-sage-900 text-white p-6 rounded-2xl card-shadow mb-6">
           <div class="flex items-center gap-2 mb-3">
             <i data-lucide="sparkles" class="w-5 h-5 text-sage-300"></i>
-            <h3 class="text-sm font-bold tracking-wide uppercase">Insight Penjualan & Dukungan Keputusan (Data Aktual)</h3>
+            <h3 class="text-sm font-bold tracking-wide uppercase">Insight Penjualan & Dukungan Keputusan (Khusus Pemilik)</h3>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div class="bg-white/10 p-3.5 rounded-xl">
@@ -1651,7 +1938,6 @@
           </div>
         </div>
 
-        <!-- GRAFIK TREN & PERBANDINGAN ANTARPERIODE -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
             <h3 class="text-sm font-bold text-slate-800 mb-1">Grafik Tren Penjualan Harian</h3>
@@ -1666,7 +1952,6 @@
           </div>
         </div>
 
-        <!-- ANALISIS KATEGORI & RANKING PRODUK -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
             <h3 class="text-sm font-bold text-slate-800 mb-1">Penjualan per Kategori Produk</h3>
@@ -1708,7 +1993,6 @@
         </div>
       `;
 
-      // 1. Chart Tren
       const dateMap = {};
       filteredTrx.forEach(t => {
         dateMap[t.date] = (dateMap[t.date] || 0) + t.total;
@@ -1730,7 +2014,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // 2. Chart Perbandingan Antarperiode
       chartInstances.biCompare = new Chart(document.getElementById('biCompareChart'), {
         type: 'bar',
         data: {
@@ -1745,7 +2028,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // 3. Chart Kategori
       const catLabels = Object.keys(catPerf);
       const catValues = Object.values(catPerf);
       chartInstances.biCat = new Chart(document.getElementById('biCategoryChart'), {
@@ -1762,20 +2044,34 @@
     }
 
     // ==========================================
-    // 8. MODUL F: LAPORAN & EKSPOR
+    // 8. MODUL F: LAPORAN & EKSPOR (DIBEDAKAN ROLE + VOID KHUSUS PEMILIK)
     // ==========================================
     function renderReports(container) {
+      const owner = isOwner();
+      if (!owner && !['transactions', 'daily'].includes(reportTab)) {
+        reportTab = 'transactions';
+      }
+
       container.innerHTML = `
         <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
             <div>
               <h3 class="text-base font-bold text-slate-800">Rekapitulasi Laporan Sistem</h3>
-              <p class="text-xs text-slate-400">Sumber data langsung dari transaksi POS WarungKu</p>
+              <p class="text-xs text-slate-400">
+                ${owner
+                  ? 'Akses penuh: rekap harian hingga bulanan, ekspor CSV, serta otoritas pembatalan (Void) transaksi'
+                  : 'Mode Kasir — Hanya dapat melihat log transaksi & rekap penjualan harian'}
+              </p>
             </div>
             <div class="flex gap-2">
-              <button onclick="exportReportCSV()" class="px-3.5 py-2 bg-sage-700 hover:bg-sage-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor Excel (CSV)
-              </button>
+              ${owner
+                ? `<button onclick="exportReportCSV()" class="px-3.5 py-2 bg-sage-700 hover:bg-sage-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor Excel (CSV)
+                   </button>`
+                : `<span class="px-3 py-2 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-[11px] font-semibold flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Ekspor Database Khusus Pemilik
+                   </span>`
+              }
               <button onclick="window.print()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5">
                 <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / PDF
               </button>
@@ -1785,9 +2081,15 @@
           <div class="flex flex-wrap gap-2 mb-5 pb-4 border-b border-slate-100">
             <button onclick="reportTab='transactions'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='transactions' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Laporan Transaksi</button>
             <button onclick="reportTab='daily'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='daily' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Penjualan Harian</button>
-            <button onclick="reportTab='weekly'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='weekly' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Penjualan Mingguan</button>
-            <button onclick="reportTab='monthly'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='monthly' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Penjualan Bulanan</button>
-            <button onclick="reportTab='products'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='products' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Laporan Produk Terjual</button>
+            ${owner ? `
+              <button onclick="reportTab='weekly'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='weekly' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Penjualan Mingguan</button>
+              <button onclick="reportTab='monthly'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='monthly' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Penjualan Bulanan</button>
+              <button onclick="reportTab='products'; renderCurrentPage();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${reportTab==='products' ? 'bg-sage-700 text-white' : 'bg-slate-100 text-slate-600'}">Laporan Produk Terjual</button>
+            ` : `
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-50 text-slate-400 border border-slate-200 flex items-center gap-1.5">
+                <i data-lucide="lock" class="w-3 h-3"></i> Rekap Mingguan, Bulanan & Produk Terjual (Khusus Pemilik)
+              </span>
+            `}
           </div>
 
           <div class="overflow-x-auto">
@@ -1797,7 +2099,40 @@
       `;
     }
 
+    function voidTransaction(trxId) {
+      if (!isOwner()) {
+        showToast('Hanya Pemilik Warung yang memiliki otoritas Void/Pembatalan transaksi!');
+        return;
+      }
+      const idx = db.transactions.findIndex(t => t.id === trxId);
+      if (idx === -1) return;
+      const trx = db.transactions[idx];
+
+      if (confirm(`Batalkan (Void) transaksi ${trx.id} senilai ${formatRupiah(trx.total)}? Stok produk akan dikembalikan otomatis.`)) {
+        trx.items.forEach(item => {
+          const prod = db.products.find(p => p.id === item.productId);
+          if (prod) {
+            prod.stock += item.qty;
+            db.stockLogs.unshift({
+              id: 'LOG-' + Date.now() + Math.random().toString(36).slice(2, 5),
+              date: getTodayISO(),
+              time: new Date().toTimeString().slice(0, 5),
+              productName: prod.name,
+              type: 'Void (Pemilik)',
+              qty: item.qty,
+              note: `Pembatalan ${trx.id} oleh Pemilik`
+            });
+          }
+        });
+        db.transactions.splice(idx, 1);
+        saveDB();
+        renderCurrentPage();
+        showToast(`Transaksi ${trxId} berhasil di-Void & stok dikembalikan.`);
+      }
+    }
+
     function buildReportTableHTML() {
+      const owner = isOwner();
       if (reportTab === 'transactions') {
         return `
           <table class="w-full text-left border-collapse text-xs">
@@ -1809,6 +2144,7 @@
                 <th class="py-3 px-3">Kasir</th>
                 <th class="py-3 px-3">Item Dibeli</th>
                 <th class="py-3 px-3 text-right">Total</th>
+                ${owner ? '<th class="py-3 px-3 text-center">Otoritas Pemilik</th>' : ''}
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -1820,6 +2156,13 @@
                   <td class="py-3 px-3">${t.cashier}</td>
                   <td class="py-3 px-3">${t.items.map(i => `${i.name} (${i.qty})`).join(', ')}</td>
                   <td class="py-3 px-3 text-right font-bold">${formatRupiah(t.total)}</td>
+                  ${owner ? `
+                    <td class="py-3 px-3 text-center">
+                      <button onclick="voidTransaction('${t.id}')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-[11px] font-semibold">
+                        Void
+                      </button>
+                    </td>
+                  ` : ''}
                 </tr>
               `).join('')}
             </tbody>
@@ -1891,7 +2234,6 @@
         `;
       }
 
-      // Laporan Produk Terjual
       const pMap = {};
       db.products.forEach(p => { pMap[p.id] = { code: p.code, name: p.name, category: p.category, qty: 0, total: 0 }; });
       db.transactions.forEach(t => {
@@ -1930,11 +2272,13 @@
     }
 
     function exportReportCSV() {
+      if (!isOwner()) return;
       const rows = ['ID Transaksi,Tanggal,Waktu,Kasir,Total Pembayaran'];
       db.transactions.forEach(t => {
         rows.push(`${t.id},${t.date},${t.time},"${t.cashier}",${t.total}`);
       });
-      const csv = rows.join('\n');
+      const csv = rows.join('
+');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1945,7 +2289,7 @@
     }
 
     // ==========================================
-    // 9. MODUL G: KEUANGAN (FITUR PENDUKUNG)
+    // 9. MODUL G: KEUANGAN (KHUSUS PEMILIK)
     // ==========================================
     function renderFinance(container) {
       const totalIn = db.finance.filter(f => f.type === 'Pemasukan').reduce((s, f) => s + f.amount, 0);
@@ -2030,6 +2374,7 @@
 
     function addFinanceRecord(e) {
       e.preventDefault();
+      if (!isOwner()) return;
       db.finance.unshift({
         id: 'FIN-' + Date.now(),
         date: getTodayISO(),
@@ -2044,14 +2389,14 @@
     }
 
     // ==========================================
-    // 10. MODUL H: PENGATURAN
+    // 10. MODUL H: PENGATURAN & KONTROL BATAS KASIR (KHUSUS PEMILIK)
     // ==========================================
     function renderSettings(container) {
       container.innerHTML = `
         <div class="max-w-2xl bg-white p-6 rounded-2xl card-shadow border border-slate-100 space-y-6">
           <div>
-            <h3 class="text-base font-bold text-slate-800">Profil Warung & Informasi Struk</h3>
-            <p class="text-xs text-slate-400">Informasi ini akan tampil pada header aplikasi dan struk transaksi pelanggan</p>
+            <h3 class="text-base font-bold text-slate-800">Profil Warung & Kebijakan Otoritas Kasir</h3>
+            <p class="text-xs text-slate-400">Hanya Pemilik Warung yang dapat mengubah identitas struk dan batas hak akses kasir</p>
           </div>
           <form onsubmit="saveSettings(event)" class="space-y-4 text-xs">
             <div>
@@ -2065,6 +2410,11 @@
             <div>
               <label class="block font-semibold text-slate-600 mb-1">Alamat Warung</label>
               <input type="text" id="set-address" value="${db.settings.address}" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Batas Maksimal Diskon oleh Kasir (%)</label>
+              <input type="number" id="set-max-discount" min="0" max="100" value="${db.settings.maxKasirDiscountPct}" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl" />
+              <p class="text-[11px] text-slate-400 mt-1">Pemilik tetap dapat memberikan diskon hingga 100%, sedangkan kasir dibatasi sesuai angka ini.</p>
             </div>
             <button type="submit" class="px-5 py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-semibold rounded-xl">Simpan Pengaturan</button>
           </form>
@@ -2084,15 +2434,16 @@
 
     function saveSettings(e) {
       e.preventDefault();
+      if (!isOwner()) return;
       db.settings.storeName = document.getElementById('set-store-name').value.trim();
-      db.settings.ownerName = document.getElementById('set-owner-name').value.trim();
+      db.settings.ownerName = stripHonorifics(document.getElementById('set-owner-name').value);
       db.settings.address = document.getElementById('set-address').value.trim();
+      db.settings.maxKasirDiscountPct = Number(document.getElementById('set-max-discount').value || 0);
       document.getElementById('sidebar-store-name').textContent = db.settings.storeName;
       saveDB();
-      showToast('Pengaturan profil warung disimpan');
+      showToast('Pengaturan warung & kebijakan kasir disimpan');
     }
 
-    // Jalankan sesi jika sudah login sebelumnya
     if (currentUser) {
       initApp();
     } else {
