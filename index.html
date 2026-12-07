@@ -68,7 +68,7 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Username atau Email</label>
           <div class="relative">
             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-            <input type="text" id="login-username" required placeholder="Widhy123 atau kasir_andi"
+            <input type="text" id="login-username" required placeholder="Contoh: pemilik@warungku.id atau kasir01"
               class="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-sage-600 focus:ring-2 focus:ring-sage-100" />
           </div>
           <p class="text-[11px] text-slate-400 mt-1">Gunakan kata <code class="bg-slate-100 px-1 rounded">kasir</code> untuk masuk sebagai Kasir, atau nama lain untuk Pemilik.</p>
@@ -211,10 +211,10 @@
           <!-- PROFIL PENGGUNA -->
           <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
             <div class="w-9 h-9 rounded-full bg-sage-100 text-sage-800 font-bold text-xs flex items-center justify-center" id="user-avatar">
-              WA
+              PW
             </div>
             <div class="hidden sm:block text-left">
-              <p id="user-display-name" class="text-xs font-bold text-slate-800 leading-tight">Widhy Apriliansyah</p>
+              <p id="user-display-name" class="text-xs font-bold text-slate-800 leading-tight">Pemilik Warung</p>
               <p id="user-display-role" class="text-[11px] text-sage-700 font-semibold">Pemilik Warung</p>
             </div>
           </div>
@@ -336,7 +336,7 @@
     // ==========================================
     // 1. INISIALISASI DATABASE LOKAL (TERINTEGRASI)
     // ==========================================
-    const STORAGE_KEY = 'warungku_integrated_db_v3';
+    const STORAGE_KEY = 'warungku_integrated_db_v5';
 
     function formatRupiah(angka) {
       return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
@@ -354,7 +354,7 @@
     }
 
     function stripHonorifics(str) {
-      return (str || '').replace(/(bapak|ibu|pak|bu)\s*/gi, '').trim();
+      return (str || '').replace(/\b(bapak|ibu|pak|bu)\b\s*/gi, '').trim();
     }
 
     const INITIAL_PRODUCTS = [
@@ -379,7 +379,7 @@
       const today = getTodayISO();
       const transactions = [
         {
-          id: 'TRX-1001', date: getPastDateISO(6), time: '09:15', cashier: 'Widhy Apriliansyah',
+          id: 'TRX-1001', date: getPastDateISO(6), time: '09:15', cashier: 'Pemilik Warung',
           items: [
             { productId: 'P07', name: 'Beras 5 kg', qty: 2, price: 75000, cost: 68000 },
             { productId: 'P06', name: 'Minyak Goreng 1 L', qty: 2, price: 17000, cost: 15000 }
@@ -387,7 +387,7 @@
           total: 184000, paid: 200000, change: 16000
         },
         {
-          id: 'TRX-1002', date: getPastDateISO(5), time: '14:20', cashier: 'Siti Aminah (Kasir)',
+          id: 'TRX-1002', date: getPastDateISO(5), time: '14:20', cashier: 'Kasir 01',
           items: [
             { productId: 'P01', name: 'Indomie Goreng', qty: 10, price: 3500, cost: 2700 },
             { productId: 'P02', name: 'Aqua 600 ml', qty: 6, price: 4000, cost: 2800 },
@@ -396,7 +396,7 @@
           total: 117000, paid: 120000, change: 3000
         },
         {
-          id: 'TRX-1003', date: getPastDateISO(4), time: '10:45', cashier: 'Widhy Apriliansyah',
+          id: 'TRX-1003', date: getPastDateISO(4), time: '10:45', cashier: 'Pemilik Warung',
           items: [
             { productId: 'P15', name: 'Gas LPG 3 kg', qty: 3, price: 22000, cost: 18500 },
             { productId: 'P05', name: 'Gula Pasir 1 kg', qty: 3, price: 17500, cost: 15500 }
@@ -404,7 +404,7 @@
           total: 118500, paid: 120000, change: 1500
         },
         {
-          id: 'TRX-1004', date: getPastDateISO(3), time: '16:10', cashier: 'Siti Aminah (Kasir)',
+          id: 'TRX-1004', date: getPastDateISO(3), time: '16:10', cashier: 'Kasir 01',
           items: [
             { productId: 'P03', name: 'Teh Pucuk Harum', qty: 8, price: 4000, cost: 3000 },
             { productId: 'P04', name: 'Kopi Good Day', qty: 12, price: 2500, cost: 1800 },
@@ -413,7 +413,7 @@
           total: 93500, paid: 100000, change: 6500
         },
         {
-          id: 'TRX-1005', date: getPastDateISO(2), time: '11:30', cashier: 'Widhy Apriliansyah',
+          id: 'TRX-1005', date: getPastDateISO(2), time: '11:30', cashier: 'Pemilik Warung',
           items: [
             { productId: 'P01', name: 'Indomie Goreng', qty: 12, price: 3500, cost: 2700 },
             { productId: 'P11', name: 'Deterjen Bubuk 800g', qty: 2, price: 19500, cost: 16500 },
@@ -422,7 +422,7 @@
           total: 114000, paid: 150000, change: 36000
         },
         {
-          id: 'TRX-1006', date: getPastDateISO(1), time: '17:05', cashier: 'Siti Aminah (Kasir)',
+          id: 'TRX-1006', date: getPastDateISO(1), time: '17:05', cashier: 'Kasir 01',
           items: [
             { productId: 'P07', name: 'Beras 5 kg', qty: 1, price: 75000, cost: 68000 },
             { productId: 'P08', name: 'Telur Ayam 1 kg', qty: 2, price: 29000, cost: 26000 },
@@ -431,7 +431,7 @@
           total: 158000, paid: 160000, change: 2000
         },
         {
-          id: 'TRX-1007', date: today, time: '08:40', cashier: 'Widhy Apriliansyah',
+          id: 'TRX-1007', date: today, time: '08:40', cashier: 'Pemilik Warung',
           items: [
             { productId: 'P01', name: 'Indomie Goreng', qty: 5, price: 3500, cost: 2700 },
             { productId: 'P02', name: 'Aqua 600 ml', qty: 4, price: 4000, cost: 2800 },
@@ -440,7 +440,7 @@
           total: 60500, paid: 100000, change: 39500
         },
         {
-          id: 'TRX-1008', date: today, time: '10:15', cashier: 'Siti Aminah (Kasir)',
+          id: 'TRX-1008', date: today, time: '10:15', cashier: 'Kasir 01',
           items: [
             { productId: 'P06', name: 'Minyak Goreng 1 L', qty: 2, price: 17000, cost: 15000 },
             { productId: 'P05', name: 'Gula Pasir 1 kg', qty: 2, price: 17500, cost: 15500 },
@@ -466,7 +466,7 @@
       return {
         settings: {
           storeName: 'WarungKu',
-          ownerName: 'Widhy Apriliansyah',
+          ownerName: 'Pemilik Warung',
           address: 'Jl. Merdeka No. 12, Sukabakti, Tangerang',
           phone: '0812-8899-4455',
           maxKasirDiscountPct: 10
@@ -483,7 +483,7 @@
       db = buildSeedData();
       saveDB();
     } else {
-      db.settings.ownerName = stripHonorifics(db.settings.ownerName) || 'Widhy Apriliansyah';
+      db.settings.ownerName = stripHonorifics(db.settings.ownerName) || 'Pemilik Warung';
       if (db.settings.maxKasirDiscountPct === undefined) db.settings.maxKasirDiscountPct = 10;
       db.transactions.forEach(t => {
         t.cashier = stripHonorifics(t.cashier);
@@ -547,36 +547,28 @@
       const lower = rawInput.toLowerCase();
       const isKasir = lower.includes('kasir');
 
-      if (lower.includes('widhy')) {
-        return {
-          name: isKasir ? 'Widhy Apriliansyah (Kasir)' : 'Widhy Apriliansyah',
-          role: isKasir ? 'Kasir Warung' : 'Pemilik Warung',
-          isWidhy: true
-        };
-      }
-
       const basePart = rawInput.split('@')[0];
       const cleaned = basePart
         .replace(/[0-9]+/g, ' ')
         .replace(/[._-]+/g, ' ')
-        .replace(/(bapak|ibu|pak|bu)/gi, ' ')
+        .replace(/\b(bapak|ibu|pak|bu)\b\s*/gi, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 
       if (isKasir) {
         const withoutKasir = cleaned.replace(/kasir/gi, '').trim();
         if (!withoutKasir) {
-          return { name: 'Siti Aminah (Kasir)', role: 'Kasir Warung', isWidhy: false };
+          return { name: 'Kasir 01', role: 'Kasir Warung' };
         }
         const formattedKasir = withoutKasir
           .split(' ')
           .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
           .join(' ');
-        return { name: `${formattedKasir} (Kasir)`, role: 'Kasir Warung', isWidhy: false };
+        return { name: `${formattedKasir} (Kasir)`, role: 'Kasir Warung' };
       }
 
       if (!cleaned) {
-        return { name: stripHonorifics(db.settings.ownerName) || 'Widhy Apriliansyah', role: 'Pemilik Warung', isWidhy: false };
+        return { name: stripHonorifics(db.settings.ownerName) || 'Pemilik Warung', role: 'Pemilik Warung' };
       }
 
       const spacedCamel = cleaned.replace(/([a-z])([A-Z])/g, '$1 $2');
@@ -585,7 +577,7 @@
         .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
         .join(' ');
 
-      return { name: formattedName, role: 'Pemilik Warung', isWidhy: false };
+      return { name: formattedName, role: 'Pemilik Warung' };
     }
 
     document.getElementById('login-form').addEventListener('submit', function(e) {
@@ -593,8 +585,9 @@
       const user = document.getElementById('login-username').value.trim();
       const pass = document.getElementById('login-password').value.trim();
       if (user && pass) {
+        document.getElementById('login-error').classList.add('hidden');
         const parsed = formatDynamicUser(user);
-        if (parsed.isWidhy || parsed.role === 'Pemilik Warung') {
+        if (parsed.role === 'Pemilik Warung') {
           db.settings.ownerName = parsed.name;
           saveDB();
         }
@@ -609,11 +602,11 @@
 
     function quickLogin(roleName) {
       if (roleName === 'Pemilik Warung') {
-        db.settings.ownerName = 'Widhy Apriliansyah';
+        db.settings.ownerName = 'Pemilik Warung';
         saveDB();
       }
       currentUser = {
-        name: roleName === 'Pemilik Warung' ? 'Widhy Apriliansyah' : 'Siti Aminah (Kasir)',
+        name: roleName === 'Pemilik Warung' ? 'Pemilik Warung' : 'Kasir 01',
         role: roleName
       };
       sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
@@ -834,7 +827,8 @@
       const monthTrx = db.transactions.filter(t => t.date.startsWith(monthStart));
 
       const todaySales = todayTrx.reduce((sum, t) => sum + t.total, 0);
-      const todayProfit = todayTrx.reduce((sum, t) => sum + t.items.reduce((s, i) => s + ((i.price - (i.cost || 0)) * i.qty), 0), 0);
+      const todayCost = todayTrx.reduce((sum, t) => sum + t.items.reduce((s, i) => s + ((i.cost || 0) * i.qty), 0), 0);
+      const todayProfit = todaySales - todayCost;
       const weekSales = weekTrx.reduce((sum, t) => sum + t.total, 0);
       const monthSales = monthTrx.reduce((sum, t) => sum + t.total, 0);
 
@@ -859,7 +853,6 @@
       const recentTrx = [...db.transactions].reverse().slice(0, 5);
 
       container.innerHTML = `
-        <!-- BANNER PEMBEDA PERAN DI ATAS DASHBOARD -->
         <div class="mb-6 p-4 rounded-2xl ${owner ? 'bg-sage-900 text-white' : 'bg-amber-50 border border-amber-200 text-amber-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl ${owner ? 'bg-white/15 text-sage-200' : 'bg-amber-200/70 text-amber-800'} flex items-center justify-center shrink-0">
@@ -901,8 +894,8 @@
                   <i data-lucide="trending-up" class="w-5 h-5"></i>
                 </div>
               </div>
-              <p class="text-2xl font-bold text-emerald-700">${formatRupiah(todayProfit)}</p>
-              <p class="text-xs text-emerald-600 mt-1 font-medium">Selisih Harga Jual - Harga Modal</p>
+              <p class="text-2xl font-bold ${todayProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}">${formatRupiah(todayProfit)}</p>
+              <p class="text-xs text-emerald-600 mt-1 font-medium">Penjualan Bersih - Total Modal</p>
             </div>
           ` : `
             <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
@@ -1148,7 +1141,7 @@
     }
 
     // ==========================================
-    // 4. MODUL B: POINT OF SALE (DENGAN BATAS DISKON BERDASARKAN ROLE)
+    // 4. MODUL B: POINT OF SALE (DENGAN BATAS DISKON & PERINGATAN MARGIN)
     // ==========================================
     function renderPOS(container) {
       const owner = isOwner();
@@ -1163,8 +1156,10 @@
       });
 
       const subTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const totalModalCart = cart.reduce((sum, item) => sum + ((item.cost || 0) * item.qty), 0);
       const discountAmount = Math.round(subTotal * (posDiscountPct / 100));
       const grandTotal = Math.max(0, subTotal - discountAmount);
+      const isBelowCost = owner && cart.length > 0 && grandTotal < totalModalCart;
 
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -1225,7 +1220,6 @@
             </div>
 
             <div class="pt-4 border-t border-slate-100 space-y-3">
-              <!-- KONTROL DISKON BERDASARKAN OTORITAS ROLE -->
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
                 <div class="flex items-center justify-between text-xs">
                   <label class="font-semibold text-slate-600">Diskon Penjualan (%)</label>
@@ -1238,6 +1232,12 @@
                     class="w-24 px-3 py-1.5 text-xs font-bold border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-sage-600" />
                   <span class="text-xs text-slate-500">Potongan: <strong>-${formatRupiah(discountAmount)}</strong></span>
                 </div>
+                ${isBelowCost ? `
+                  <div class="mt-1.5 p-2 rounded-lg bg-red-50 border border-red-200 text-[11px] text-red-700 flex items-center gap-1.5">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Perhatian: Total setelah diskon di bawah total modal (${formatRupiah(totalModalCart)}).</span>
+                  </div>
+                ` : ''}
               </div>
 
               <div class="flex justify-between items-center">
@@ -1380,13 +1380,29 @@
       const total = getPOSGrandTotal();
       const paid = Number(document.getElementById('pos-cash-input').value || 0);
       const changeEl = document.getElementById('pos-change-display');
-      if (paid >= total && total > 0) {
+      if (paid >= total && (total > 0 || cart.length > 0)) {
         changeEl.textContent = formatRupiah(paid - total);
         changeEl.className = 'font-bold text-sm text-emerald-600';
       } else {
         changeEl.textContent = paid > 0 ? 'Kurang ' + formatRupiah(total - paid) : 'Rp 0';
         changeEl.className = 'font-bold text-sm text-red-500';
       }
+    }
+
+    function getNextTransactionId() {
+      let maxNum = 1008;
+      db.transactions.forEach(t => {
+        const num = parseInt((t.id || '').replace('TRX-', ''), 10);
+        if (!isNaN(num) && num > maxNum) maxNum = num;
+      });
+      db.stockLogs.forEach(l => {
+        const match = (l.note || '').match(/TRX-(\d+)/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxNum) maxNum = num;
+        }
+      });
+      return 'TRX-' + (maxNum + 1);
     }
 
     function processPOSTransaction() {
@@ -1405,7 +1421,7 @@
       const now = new Date();
       const dateStr = getTodayISO();
       const timeStr = now.toTimeString().slice(0, 5);
-      const trxId = 'TRX-' + (1001 + db.transactions.length);
+      const trxId = getNextTransactionId();
       const change = paid - total;
 
       const newTrx = {
@@ -1442,7 +1458,7 @@
         date: dateStr,
         type: 'Pemasukan',
         category: 'Penjualan POS',
-        desc: `Transaksi ${trxId}`,
+        desc: `Penjualan ${trxId}`,
         amount: total
       });
 
@@ -1575,6 +1591,18 @@
       `;
     }
 
+    function getNextProductCode() {
+      let maxNum = 0;
+      db.products.forEach(p => {
+        const match = (p.code || '').match(/(\d+)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return 'PRD-' + String(maxNum + 1).padStart(3, '0');
+    }
+
     function openProductModal(editId = null) {
       if (!isOwner()) {
         showToast('Akses ditolak: Hanya Pemilik Warung yang dapat mengubah produk.');
@@ -1597,7 +1625,7 @@
         title.textContent = 'Tambah Produk Baru';
         document.getElementById('product-form').reset();
         document.getElementById('prod-edit-id').value = '';
-        document.getElementById('prod-code').value = 'PRD-' + String(db.products.length + 1).padStart(3, '0');
+        document.getElementById('prod-code').value = getNextProductCode();
       }
       modal.classList.remove('hidden');
     }
@@ -2108,7 +2136,7 @@
       if (idx === -1) return;
       const trx = db.transactions[idx];
 
-      if (confirm(`Batalkan (Void) transaksi ${trx.id} senilai ${formatRupiah(trx.total)}? Stok produk akan dikembalikan otomatis.`)) {
+      if (confirm(`Batalkan (Void) transaksi ${trx.id} senilai ${formatRupiah(trx.total)}? Stok produk & kas akan disesuaikan otomatis.`)) {
         trx.items.forEach(item => {
           const prod = db.products.find(p => p.id === item.productId);
           if (prod) {
@@ -2124,10 +2152,18 @@
             });
           }
         });
+        db.finance.unshift({
+          id: 'FIN-' + Date.now(),
+          date: getTodayISO(),
+          type: 'Pengeluaran',
+          category: 'Void Transaksi',
+          desc: `Pembatalan (Void) ${trx.id}`,
+          amount: trx.total
+        });
         db.transactions.splice(idx, 1);
         saveDB();
         renderCurrentPage();
-        showToast(`Transaksi ${trxId} berhasil di-Void & stok dikembalikan.`);
+        showToast(`Transaksi ${trxId} berhasil di-Void, stok & kas disesuaikan.`);
       }
     }
 
@@ -2277,8 +2313,7 @@
       db.transactions.forEach(t => {
         rows.push(`${t.id},${t.date},${t.time},"${t.cashier}",${t.total}`);
       });
-      const csv = rows.join('
-');
+      const csv = rows.join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
