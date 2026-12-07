@@ -63,7 +63,7 @@
         </p>
       </div>
 
-      <form id="login-form" class="space-y-4">
+      <form id="login-form" onsubmit="return handleLoginSubmit(event);" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Username atau Email</label>
           <div class="relative">
@@ -334,9 +334,9 @@
 
   <script>
     // ==========================================
-    // 1. INISIALISASI DATABASE LOKAL (TERINTEGRASI)
+    // 1. INISIALISASI DATABASE LOKAL (ANTI-CRASH)
     // ==========================================
-    const STORAGE_KEY = 'warungku_integrated_db_v5';
+    const STORAGE_KEY = 'warungku_integrated_db_v6';
 
     function formatRupiah(angka) {
       return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
@@ -355,6 +355,16 @@
 
     function stripHonorifics(str) {
       return (str || '').replace(/\b(bapak|ibu|pak|bu)\b\s*/gi, '').trim();
+    }
+
+    function safeRefreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn('Icon render skipped:', err);
+      }
     }
 
     const INITIAL_PRODUCTS = [
@@ -478,21 +488,32 @@
       };
     }
 
-    let db = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!db) {
+    let db = null;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      db = raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      db = null;
+    }
+
+    if (!db || !db.settings || !Array.isArray(db.products)) {
       db = buildSeedData();
-      saveDB();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
     } else {
       db.settings.ownerName = stripHonorifics(db.settings.ownerName) || 'Pemilik Warung';
       if (db.settings.maxKasirDiscountPct === undefined) db.settings.maxKasirDiscountPct = 10;
-      db.transactions.forEach(t => {
+      (db.transactions || []).forEach(t => {
         t.cashier = stripHonorifics(t.cashier);
       });
-      saveDB();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
     }
 
     function saveDB() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        console.warn('Storage write skipped:', e);
+      }
       updateNotifications();
     }
 
@@ -509,12 +530,17 @@
     }
 
     // ==========================================
-    // 2. ROLE-BASED ACCESS CONTROL (PEMILIK VS KASIR)
+    // 2. ROLE-BASED ACCESS CONTROL (ANTI-GAGAL LOGIN)
     // ==========================================
-    let currentUser = JSON.parse(sessionStorage.getItem('warungku_user')) || null;
-    if (currentUser && currentUser.name) {
-      currentUser.name = stripHonorifics(currentUser.name);
-      sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+    let currentUser = null;
+    try {
+      currentUser = JSON.parse(sessionStorage.getItem('warungku_user')) || null;
+      if (currentUser && currentUser.name) {
+        currentUser.name = stripHonorifics(currentUser.name);
+        sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+      }
+    } catch (e) {
+      currentUser = null;
     }
 
     function isOwner() {
@@ -536,6 +562,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       document.getElementById('toast-message').textContent = msg;
       t.classList.remove('translate-y-20', 'opacity-0');
       setTimeout(() => {
@@ -580,10 +607,13 @@
       return { name: formattedName, role: 'Pemilik Warung' };
     }
 
-    document.getElementById('login-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const user = document.getElementById('login-username').value.trim();
-      const pass = document.getElementById('login-password').value.trim();
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      const userEl = document.getElementById('login-username');
+      const passEl = document.getElementById('login-password');
+      const user = userEl ? userEl.value.trim() : '';
+      const pass = passEl ? passEl.value.trim() : '';
+
       if (user && pass) {
         document.getElementById('login-error').classList.add('hidden');
         const parsed = formatDynamicUser(user);
@@ -592,13 +622,14 @@
           saveDB();
         }
         currentUser = { name: parsed.name, role: parsed.role };
-        sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+        try { sessionStorage.setItem('warungku_user', JSON.stringify(currentUser)); } catch (err) {}
         posDiscountPct = 0;
         initApp();
       } else {
         document.getElementById('login-error').classList.remove('hidden');
       }
-    });
+      return false;
+    }
 
     function quickLogin(roleName) {
       if (roleName === 'Pemilik Warung') {
@@ -609,7 +640,7 @@
         name: roleName === 'Pemilik Warung' ? 'Pemilik Warung' : 'Kasir 01',
         role: roleName
       };
-      sessionStorage.setItem('warungku_user', JSON.stringify(currentUser));
+      try { sessionStorage.setItem('warungku_user', JSON.stringify(currentUser)); } catch (err) {}
       posDiscountPct = 0;
       initApp();
     }
@@ -621,10 +652,11 @@
     }
 
     function logout() {
-      sessionStorage.removeItem('warungku_user');
+      try { sessionStorage.removeItem('warungku_user'); } catch (err) {}
       currentUser = null;
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('login-page').classList.remove('hidden');
+      safeRefreshIcons();
     }
 
     function applyRoleUI() {
@@ -698,6 +730,7 @@
       const badge = document.getElementById('notif-badge');
       const countText = document.getElementById('notif-count-text');
       const list = document.getElementById('notif-list');
+      if (!badge || !countText || !list) return;
 
       if (lowItems.length > 0) {
         badge.classList.remove('hidden');
@@ -756,7 +789,9 @@
     }
 
     function destroyCharts() {
-      Object.values(chartInstances).forEach(c => { if (c) c.destroy(); });
+      Object.values(chartInstances).forEach(c => {
+        try { if (c) c.destroy(); } catch (e) {}
+      });
       chartInstances = {};
     }
 
@@ -796,7 +831,7 @@
 
       if (!isOwner() && ownerOnlyPages[currentPage]) {
         renderRestrictedAccess(container, ownerOnlyPages[currentPage]);
-        lucide.createIcons();
+        safeRefreshIcons();
         return;
       }
 
@@ -810,7 +845,7 @@
         case 'finance': renderFinance(container); break;
         case 'settings': renderSettings(container); break;
       }
-      lucide.createIcons();
+      safeRefreshIcons();
     }
 
     // ==========================================
@@ -1093,51 +1128,55 @@
         </div>
       `;
 
-      const labels = [];
-      const dataPoints = [];
-      for (let i = 6; i >= 0; i--) {
-        const dStr = getPastDateISO(i);
-        labels.push(dStr.slice(5));
-        const dayTotal = db.transactions
-          .filter(t => t.date === dStr)
-          .reduce((acc, cur) => acc + cur.total, 0);
-        dataPoints.push(dayTotal);
-      }
-
-      const ctx = document.getElementById('dashboardTrendChart').getContext('2d');
-      chartInstances.dashTrend = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [{
-            label: 'Total Penjualan (Rp)',
-            data: dataPoints,
-            borderColor: '#426445',
-            backgroundColor: 'rgba(86, 126, 89, 0.12)',
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.35,
-            pointBackgroundColor: '#355038',
-            pointRadius: 4
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: {
-              beginAtZero: true,
-              ticks: {
-                font: { size: 11 },
-                callback: v => 'Rp ' + (v / 1000) + 'k'
-              },
-              grid: { color: '#f1f5f9' }
-            },
-            x: { ticks: { font: { size: 11 } }, grid: { display: false } }
-          }
+      if (window.Chart) {
+        const labels = [];
+        const dataPoints = [];
+        for (let i = 6; i >= 0; i--) {
+          const dStr = getPastDateISO(i);
+          labels.push(dStr.slice(5));
+          const dayTotal = db.transactions
+            .filter(t => t.date === dStr)
+            .reduce((acc, cur) => acc + cur.total, 0);
+          dataPoints.push(dayTotal);
         }
-      });
+
+        const canvasEl = document.getElementById('dashboardTrendChart');
+        if (canvasEl) {
+          chartInstances.dashTrend = new Chart(canvasEl.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Total Penjualan (Rp)',
+                data: dataPoints,
+                borderColor: '#426445',
+                backgroundColor: 'rgba(86, 126, 89, 0.12)',
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.35,
+                pointBackgroundColor: '#355038',
+                pointRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: {
+                    font: { size: 11 },
+                    callback: v => 'Rp ' + (v / 1000) + 'k'
+                  },
+                  grid: { color: '#f1f5f9' }
+                },
+                x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+              }
+            }
+          });
+        }
+      }
     }
 
     // ==========================================
@@ -1319,7 +1358,7 @@
         return matchCat && matchSearch;
       });
       document.getElementById('pos-product-grid').innerHTML = renderPOSCardsHTML(filteredProducts);
-      lucide.createIcons();
+      safeRefreshIcons();
     }
 
     function addToCart(productId) {
@@ -1633,36 +1672,6 @@
     function closeProductModal() {
       document.getElementById('product-modal').classList.add('hidden');
     }
-
-    document.getElementById('product-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (!isOwner()) return;
-      const editId = document.getElementById('prod-edit-id').value;
-      const payload = {
-        code: document.getElementById('prod-code').value.trim(),
-        name: document.getElementById('prod-name').value.trim(),
-        category: document.getElementById('prod-category').value,
-        cost: Number(document.getElementById('prod-cost').value),
-        price: Number(document.getElementById('prod-price').value),
-        stock: Number(document.getElementById('prod-stock').value),
-        minStock: Number(document.getElementById('prod-min-stock').value),
-        emoji: '📦'
-      };
-
-      if (editId) {
-        const idx = db.products.findIndex(p => p.id === editId);
-        if (idx !== -1) {
-          db.products[idx] = { ...db.products[idx], ...payload };
-          showToast('Data produk berhasil diperbarui');
-        }
-      } else {
-        db.products.push({ id: 'P' + Date.now(), ...payload });
-        showToast('Produk baru berhasil ditambahkan ke POS');
-      }
-      saveDB();
-      closeProductModal();
-      renderCurrentPage();
-    });
 
     function deleteProduct(id) {
       if (!isOwner()) return;
@@ -2021,54 +2030,64 @@
         </div>
       `;
 
-      const dateMap = {};
-      filteredTrx.forEach(t => {
-        dateMap[t.date] = (dateMap[t.date] || 0) + t.total;
-      });
-      const sortedDates = Object.keys(dateMap).sort();
-      chartInstances.biTrend = new Chart(document.getElementById('biTrendChart'), {
-        type: 'line',
-        data: {
-          labels: sortedDates.length ? sortedDates : [today],
-          datasets: [{
-            label: 'Omzet (Rp)',
-            data: sortedDates.length ? sortedDates.map(d => dateMap[d]) : [0],
-            borderColor: '#426445',
-            backgroundColor: 'rgba(66, 100, 69, 0.14)',
-            fill: true,
-            tension: 0.3
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      });
+      if (window.Chart) {
+        const dateMap = {};
+        filteredTrx.forEach(t => {
+          dateMap[t.date] = (dateMap[t.date] || 0) + t.total;
+        });
+        const sortedDates = Object.keys(dateMap).sort();
 
-      chartInstances.biCompare = new Chart(document.getElementById('biCompareChart'), {
-        type: 'bar',
-        data: {
-          labels: ['3 Hari Sebelumnya', '3 Hari Terakhir'],
-          datasets: [{
-            label: 'Total Penjualan (Rp)',
-            data: [prev3Sales, recent3Sales],
-            backgroundColor: ['#a3bca5', '#355038'],
-            borderRadius: 10
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      });
+        const trendEl = document.getElementById('biTrendChart');
+        if (trendEl) {
+          chartInstances.biTrend = new Chart(trendEl, {
+            type: 'line',
+            data: {
+              labels: sortedDates.length ? sortedDates : [today],
+              datasets: [{
+                label: 'Omzet (Rp)',
+                data: sortedDates.length ? sortedDates.map(d => dateMap[d]) : [0],
+                borderColor: '#426445',
+                backgroundColor: 'rgba(66, 100, 69, 0.14)',
+                fill: true,
+                tension: 0.3
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+          });
+        }
 
-      const catLabels = Object.keys(catPerf);
-      const catValues = Object.values(catPerf);
-      chartInstances.biCat = new Chart(document.getElementById('biCategoryChart'), {
-        type: 'doughnut',
-        data: {
-          labels: catLabels,
-          datasets: [{
-            data: catValues,
-            backgroundColor: ['#355038', '#567e59', '#789b7b', '#a3bca5', '#c9d7ca']
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
-      });
+        const compEl = document.getElementById('biCompareChart');
+        if (compEl) {
+          chartInstances.biCompare = new Chart(compEl, {
+            type: 'bar',
+            data: {
+              labels: ['3 Hari Sebelumnya', '3 Hari Terakhir'],
+              datasets: [{
+                label: 'Total Penjualan (Rp)',
+                data: [prev3Sales, recent3Sales],
+                backgroundColor: ['#a3bca5', '#355038'],
+                borderRadius: 10
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+          });
+        }
+
+        const catEl = document.getElementById('biCategoryChart');
+        if (catEl) {
+          chartInstances.biCat = new Chart(catEl, {
+            type: 'doughnut',
+            data: {
+              labels: Object.keys(catPerf),
+              datasets: [{
+                data: Object.values(catPerf),
+                backgroundColor: ['#355038', '#567e59', '#789b7b', '#a3bca5', '#c9d7ca']
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+          });
+        }
+      }
     }
 
     // ==========================================
@@ -2479,11 +2498,49 @@
       showToast('Pengaturan warung & kebijakan kasir disimpan');
     }
 
-    if (currentUser) {
-      initApp();
-    } else {
-      lucide.createIcons();
-    }
+    // ==========================================
+    // 11. EVENT LISTENER & BOOTSTRAP APLIKASI
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', function() {
+      const productForm = document.getElementById('product-form');
+      if (productForm) {
+        productForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!isOwner()) return;
+          const editId = document.getElementById('prod-edit-id').value;
+          const payload = {
+            code: document.getElementById('prod-code').value.trim(),
+            name: document.getElementById('prod-name').value.trim(),
+            category: document.getElementById('prod-category').value,
+            cost: Number(document.getElementById('prod-cost').value),
+            price: Number(document.getElementById('prod-price').value),
+            stock: Number(document.getElementById('prod-stock').value),
+            minStock: Number(document.getElementById('prod-min-stock').value),
+            emoji: '📦'
+          };
+
+          if (editId) {
+            const idx = db.products.findIndex(p => p.id === editId);
+            if (idx !== -1) {
+              db.products[idx] = { ...db.products[idx], ...payload };
+              showToast('Data produk berhasil diperbarui');
+            }
+          } else {
+            db.products.push({ id: 'P' + Date.now(), ...payload });
+            showToast('Produk baru berhasil ditambahkan ke POS');
+          }
+          saveDB();
+          closeProductModal();
+          renderCurrentPage();
+        });
+      }
+
+      if (currentUser) {
+        initApp();
+      } else {
+        safeRefreshIcons();
+      }
+    });
   </script>
 </body>
 </html>
